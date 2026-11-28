@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEBABO marinade MENYU</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #12100e;
+      color: #f5f5f4;
+    }
+    .font-brand {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .font-script {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+    }
+    .ribbon-menyu {
+      position: relative;
+      background: #c21b17;
+      clip-path: polygon(12% 0%, 100% 0%, 88% 100%, 0% 100%);
+    }
+    .dish-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .dish-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 24px -6px rgba(194, 27, 23, 0.35);
+      border-color: #c21b17;
+    }
+    .dish-card:hover img {
+      transform: scale(1.05);
+    }
+    .dish-img {
+      transition: transform 0.3s ease;
+    }
+    .cat-btn.active {
+      background-color: #c21b17;
+      color: #ffffff;
+      border-color: #e02424;
+      box-shadow: 0 4px 12px rgba(194, 27, 23, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6 max-w-7xl mx-auto">
+
+  <!-- AUTHENTIC HEADER (DIRECTLY FROM YOUR MENU PHOTO) -->
+  <header class="bg-gradient-to-b from-[#1a1614] to-[#14110f] border-2 border-[#c21b17]/40 rounded-3xl p-5 sm:p-7 shadow-2xl mb-8 text-center relative overflow-hidden">
+    <div class="absolute -top-12 -left-12 w-48 h-48 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+      <img src="kebabo-logo.png" alt="KEBABO Marinade" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-orange-500/70 shadow-lg shadow-orange-500/20">
+      <!-- KEBABO -->
+      <h1 class="font-brand text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-[#e02424] drop-shadow-md">
+        KEBABO
+      </h1>
+      <!-- marinade -->
+      <span class="font-script text-3xl sm:text-5xl md:text-6xl text-[#e53e3e] font-bold lowercase tracking-normal">
+        marinade
+      </span>
+      <!-- MENYU RIBBON -->
+      <div class="ribbon-menyu text-white font-brand text-2xl sm:text-4xl md:text-5xl font-black uppercase px-6 sm:px-9 py-1 sm:py-2 tracking-wider shadow-lg">
+        MENYU
+      </div>
+    </div>
+    <div id="tableBadge" class="hidden mt-3 inline-flex items-center gap-2 bg-orange-500/15 border border-orange-500/40 text-orange-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full">
+      <span>🍽️</span>
+      <span id="tableBadgeText"></span>
+    </div>
+  </header>
+
+  <!-- COMPACT CATEGORY BUTTONS & QUICK SEARCH -->
+  <div class="mb-8 flex flex-col sm:flex-row gap-3 items-center justify-between">
+    <!-- Category Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 scrollbar-none text-xs sm:text-sm font-bold">
+      <button onclick="filterCategory('all')" class="cat-btn active px-4 py-2 rounded-xl bg-[#1c1917] border border-stone-800 text-stone-300 hover:text-white transition whitespace-nowrap" data-cat="all">
+        Barchasi (<span class="cat-count" data-count-cat="all">28</span>)
+      </button>
+      <button onclick="filterCategory('qiyma')" class="cat-btn px-4 py-2 rounded-xl bg-[#1c1917] border border-stone-800 text-stone-300 hover:text-white transition whitespace-nowrap" data-cat="qiyma">
+        🍢 Qiyma kaboblar (<span class="cat-count" data-count-cat="qiyma">9</span>)
+      </button>
+      <button onclick="filterCategory('gosht')" class="cat-btn px-4 py-2 rounded-xl bg-[#1c1917] border border-stone-800 text-stone-300 hover:text-white transition whitespace-nowrap" data-cat="gosht">
+        🥩 Lahm & Shashlik (<span class="cat-count" data-count-cat="gosht">10</span>)
+      </button>
+      <button onclick="filterCategory('tovuq')" class="cat-btn px-4 py-2 rounded-xl bg-[#1c1917] border border-stone-800 text-stone-300 hover:text-white transition whitespace-nowrap" data-cat="tovuq">
+        🍗 Tovuq & Tabaki (<span class="cat-count" data-count-cat="tovuq">5</span>)
+      </button>
+      <button onclick="filterCategory('non-choy')" class="cat-btn px-4 py-2 rounded-xl bg-[#1c1917] border border-stone-800 text-stone-300 hover:text-white transition whitespace-nowrap" data-cat="non-choy">
+        🥖 Non & Choy (<span class="cat-count" data-count-cat="non-choy">4</span>)
+      </button>
+    </div>
+
+    <!-- Quick Search -->
+    <div class="w-full sm:w-64 flex-shrink-0">
+      <input 
+        type="text" 
+        id="searchInput" 
+        oninput="handleSearch(this.value)" 
+        placeholder="Taom yoki № qidirish..." 
+        class="w-full bg-[#1c1917] border border-stone-800 focus:border-[#c21b17] rounded-xl px-4 py-2 text-xs sm:text-sm text-stone-200 placeholder-stone-500 focus:outline-none transition"
+      >
+    </div>
+  </div>
+
+  <!-- MENU GRID (EACH DISH WITH ITS PHOTO, NUMBER, NAME AND PRICE) -->
+  <div id="dishesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    <!-- Rendered via JavaScript -->
+  </div>
+
+  <!-- JAVASCRIPT: MENU DATA & RENDER -->
+  <script>
+    // FULL MENU ITEMS FROM THE ORIGINAL PRINTED CARD
+    const DEFAULT_MENU = [
+      // Qiyma Kaboblar
+      {
+        num: "№ 11",
+        name: "Dubayski qiyma",
+        price: "18 000 so'm",
+        cat: "qiyma",
+        img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80",
+        desc: "Maxsus marinadlangan sersuv Dubaycha qiyma kabob"
+      },
+      {
+        num: "№ 12",
+        name: "Obichniy qiyma",
+        price: "15 000 so'm",
+        cat: "qiyma",
+        img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&auto=format&fit=crop&q=80",
+        desc: "Klassik an'anaviy lazzatli qiyma shashlik"
+      },
+      {
+        num: "№ 14",
+        name: "G'ijdivon",
+        price: "18 000 so'm",
+        cat: "qiyma",
+        img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&auto=format&fit=crop&q=80",
+        desc: "Mashhur G'ijdivon uslubidagi sersuv qiyma"
+      },
+      {
+        num: "№ 15",
+        name: "Qiyma Mozzarella",
+        price: "22 000 so'm",
+        cat: "qiyma",
+        img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&auto=format&fit=crop&q=80",
+        desc: "Cho'ziluvchi mayin Mozzarella pishlog'i bilan to'yintirilgan"
+      },
+      {
+        num: "№ 22",
+        name: "Avashnoy qiyma",
+        price: "18 000 so'm",
+        cat: "qiyma",
+        img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=600&auto=format&fit=crop&q=80",
+        desc: "Sara sabzavotlar va ziravorlar uyg'unligidagi qiyma"
+      },
+      {
+        num: "№ 23",
+        name: "Achchiq qiyma",
+        price: "18 000 so'm",
+        cat: "qiyma",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80",
+        desc: "O'tkir qalampirli, xushxo'r va qizg'in ta'mli qiyma"
+      },
+      {
+        num: "№ 25",
+        name: "Zakaz qiyma",
+        price: "20 000 so'm",
+        cat: "qiyma",
+        img: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600&auto=format&fit=crop&q=80",
+        desc: "Maxsus buyurtma asosida sara lahm go'shtdan"
+      },
+      {
+        num: "№ 31",
+        name: "Non kabob qiyma",
+        price: "12 000 so'm",
+        cat: "qiyma",
+        img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&auto=format&fit=crop&q=80",
+        desc: "Issiq tandir noni bag'ridagi xushxo'r qiyma kabob"
+      },
+      {
+        num: "№ 35",
+        name: "Qo'y go'shti qiyma",
+        price: "22 000 so'm",
+        cat: "qiyma",
+        img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&auto=format&fit=crop&q=80",
+        desc: "Sof qo'y go'shtidan tayyorlangan xushbo'y qiyma"
+      },
+
+      // Lahm & Go'sht Shashliklar
+      {
+        num: "№ 17",
+        name: "To'rg'amchi yog'siz",
+        price: "24 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80",
+        desc: "Yog'siz lahm to'rg'amchi go'shti shashligi"
+      },
+      {
+        num: "№ 19",
+        name: "To'rg'amchi yo'g'li",
+        price: "22 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80",
+        desc: "Shirin mayin yog'li to'rg'amchi kabobi"
+      },
+      {
+        num: "№ 34",
+        name: "To'rg'amchi yog'l",
+        price: "25 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&auto=format&fit=crop&q=80",
+        desc: "Sersuv to'rg'amchi yog'li lahm shashligi"
+      },
+      {
+        num: "№ 18",
+        name: "Kavkaz (mol go'shti)",
+        price: "30 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&auto=format&fit=crop&q=80",
+        desc: "Kavkazcha usulda marinadlangan sara mol go'shti"
+      },
+      {
+        num: "№ 36",
+        name: "Kavkaz (qo'y go'shti)",
+        price: "33 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80",
+        desc: "Tog' giyohlari bilan toblangan lahm qo'y go'shti"
+      },
+      {
+        num: "№ 20",
+        name: "Marvarid",
+        price: "22 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=600&auto=format&fit=crop&q=80",
+        desc: "Nafis va chiroyli terilgan shirali shashlik"
+      },
+      {
+        num: "№ 27",
+        name: "Napalyon",
+        price: "23 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600&auto=format&fit=crop&q=80",
+        desc: "Qavatma-qavat go'sht va dilsiz marinadlangan shashlik"
+      },
+      {
+        num: "№ 26",
+        name: "O'rama shashlik",
+        price: "22 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80",
+        desc: "Yupqa mayin parda bilan o'ralgan sersuv shashlik"
+      },
+      {
+        num: "№ 29",
+        name: "Dollar",
+        price: "35 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80",
+        desc: "Premium toifadagi lahm go'sht shashligi"
+      },
+      {
+        num: "№ 30",
+        name: "Jigar",
+        price: "18 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&auto=format&fit=crop&q=80",
+        desc: "Yangi va sersuv pishirilgan jigar kabobi"
+      },
+      {
+        num: "№ 32",
+        name: "Biqin qo'y (kachalka)",
+        price: "28 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80",
+        desc: "Sara qo'y biqin qismi (kachalka) shashligi"
+      },
+      {
+        num: "№ 33",
+        name: "Qovurg'a (qo'y go'shti)",
+        price: "25 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80",
+        desc: "Olovda qizargan lazzatli qo'y qovurg'asi"
+      },
+      {
+        num: "№ 1",
+        name: "Dumba",
+        price: "16 000 so'm",
+        cat: "gosht",
+        img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80",
+        desc: "Ko'mirda toblangan qarsildoq dumba shashligi"
+      },
+
+      // Tovuq & Tabaki
+      {
+        num: "№ 16",
+        name: "Tabaki qanot",
+        price: "16 000 so'm",
+        cat: "tovuq",
+        img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600&auto=format&fit=crop&q=80",
+        desc: "Qarsildoq pishirilgan mazali tovuq qanotlari"
+      },
+      {
+        num: "№ 16",
+        name: "Tabaki son qismi",
+        price: "16 000 so'm",
+        cat: "tovuq",
+        img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=600&auto=format&fit=crop&q=80",
+        desc: "Sersuv va mayin pishgan tovuq son qismi"
+      },
+      {
+        num: "№ 21",
+        name: "Kavkaz tabaki",
+        price: "24 000 so'm",
+        cat: "tovuq",
+        img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=600&auto=format&fit=crop&q=80",
+        desc: "Kavkazcha ziravorlar bilan xushbo'y tovuq tabaki"
+      },
+      {
+        num: "№ 24",
+        name: "Tovuq fille",
+        price: "14 000 so'm",
+        cat: "tovuq",
+        img: "https://images.unsplash.com/photo-1562967914-608f82629710?w=600&auto=format&fit=crop&q=80",
+        desc: "Yumshoq va parhezbop tovuq lahm filesi"
+      },
+      {
+        num: "№ 28",
+        name: "Lavash rulet",
+        price: "23 000 so'm",
+        cat: "tovuq",
+        img: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=600&auto=format&fit=crop&q=80",
+        desc: "Yupqa qarsildoq lavashga o'ralgan kabob ruleti"
+      },
+
+      // Non & Choy
+      {
+        num: "NON",
+        name: "Non (yarimta)",
+        price: "3 000 so'm",
+        cat: "non-choy",
+        img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80",
+        desc: "Yangi yopilgan issiq tandir noni (yarmi)"
+      },
+      {
+        num: "NON",
+        name: "Non (butun)",
+        price: "5 000 so'm",
+        cat: "non-choy",
+        img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80",
+        desc: "Yangi pishirilgan xushbo'y butun tandir noni"
+      },
+      {
+        num: "CHOY",
+        name: "Ko'k choy",
+        price: "3 000 so'm",
+        cat: "non-choy",
+        img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&auto=format&fit=crop&q=80",
+        desc: "Xushbo'y barra bargli damlangan ko'k choy"
+      },
+      {
+        num: "CHOY",
+        name: "Qora choy",
+        price: "3 000 so'm",
+        cat: "non-choy",
+        img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&auto=format&fit=crop&q=80",
+        desc: "To'yintirilgan klassik qora damlama choy"
+      }
+    ];
+
+    const STORAGE_KEY = 'kebabo_menu_items';
+    let MENU = loadMenu();
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    function loadMenu() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage menu load error:', e);
+      }
+      return DEFAULT_MENU.map((item, idx) => ({ id: idx + 1, available: true, ...item }));
+    }
+
+    function updateCategoryCounts() {
+      const counts = {
+        all: MENU.length,
+        qiyma: MENU.filter(i => i.cat === 'qiyma').length,
+        gosht: MENU.filter(i => i.cat === 'gosht').length,
+        tovuq: MENU.filter(i => i.cat === 'tovuq').length,
+        'non-choy': MENU.filter(i => i.cat === 'non-choy').length
+      };
+      document.querySelectorAll('.cat-count').forEach(el => {
+        const cat = el.getAttribute('data-count-cat');
+        if (counts[cat] !== undefined) {
+          el.textContent = counts[cat];
+        }
+      });
+    }
+
+    function renderDishes() {
+      updateCategoryCounts();
+      const container = document.getElementById('dishesGrid');
+      
+      const filtered = MENU.filter(item => {
+        const matchCat = (currentCategory === 'all') || (item.cat === currentCategory);
+        const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                            item.num.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-16 text-center text-stone-500">
+            <p class="text-base font-bold">Hech qanday taom topilmadi</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isAvailable = item.available !== false;
+        return `
+        <div class="dish-card bg-[#181513] border border-stone-800 rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg ${!isAvailable ? 'opacity-60' : ''}">
+          <!-- Food Image -->
+          <div class="relative w-full h-44 overflow-hidden bg-stone-950">
+            <img 
+              src="${item.img}" 
+              alt="${item.name}" 
+              loading="lazy" 
+              class="dish-img w-full h-full object-cover ${!isAvailable ? 'grayscale' : ''}"
+              onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80'"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-[#181513] via-transparent to-transparent"></div>
+            
+            <!-- Number Badge -->
+            <span class="absolute top-3 left-3 bg-[#c21b17] text-white font-black text-xs px-2.5 py-1 rounded-md shadow-md tracking-wider">
+              ${item.num}
+            </span>
+            ${!isAvailable ? `
+            <span class="absolute top-3 right-3 bg-stone-900/90 border border-stone-700 text-stone-300 font-bold text-xs px-2.5 py-1 rounded-md shadow-md">
+              Tugagan
+            </span>` : ''}
+          </div>
+
+          <!-- Dish Info -->
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-brand text-lg font-bold text-white tracking-wide">
+                ${item.name}
+              </h3>
+              <p class="text-xs text-stone-400 mt-1 line-clamp-2">
+                ${item.desc || ''}
+              </p>
+            </div>
+
+            <!-- Price -->
+            <div class="mt-4 pt-3 border-t border-stone-800/80 flex items-center justify-between">
+              <span class="text-xs text-stone-500 font-semibold uppercase">Narxi:</span>
+              <span class="text-base font-black text-amber-400 tracking-wide">${item.price}</span>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        if (b.getAttribute('data-cat') === cat) {
+          b.classList.add('active');
+        } else {
+          b.classList.remove('active');
+        }
+      });
+      renderDishes();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim();
+      renderDishes();
+    }
+
+    function initTableBadge() {
+      const params = new URLSearchParams(window.location.search);
+      const stol = params.get('stol') || params.get('table');
+      if (stol) {
+        const badge = document.getElementById('tableBadge');
+        const text = document.getElementById('tableBadgeText');
+        text.textContent = `Stol № ${stol}`;
+        badge.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY) {
+        MENU = loadMenu();
+        renderDishes();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTableBadge();
+      renderDishes();
+    });
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 pt-6 border-t border-stone-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+    <div class="flex items-center gap-2">
+      <img src="kebabo-logo.png" alt="KEBABO" class="w-6 h-6 rounded-full object-cover border border-orange-500/50">
+      <span>KEBABO Marinade • Elektron Menyu</span>
+    </div>
+    <a href="admin.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1c1917] border border-stone-800 hover:border-orange-500/60 text-stone-400 hover:text-orange-400 transition">
+      <span>⚙️</span>
+      <span>Admin Panel (Yangi oyna)</span>
+    </a>
+  </footer>
+
+</body>
+</html>
